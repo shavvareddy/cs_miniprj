@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Password Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Random Password Generator</h1>
+    <p class="hint">Choose the length and character types.</p>
+    <form method="post" novalidate>
+      <label for="length">Password length (8 to 64)</label>
+      <input type="number" id="length" name="length" min="8" max="64" value="{{ length }}">
+      {% for value, text in [('upper','Uppercase letters (A-Z)'), ('lower','Lowercase letters (a-z)'), ('digits','Numbers (0-9)'), ('symbols','Special symbols (!@#$)')] %}
+      <label class="check"><input type="checkbox" name="types" value="{{ value }}" {% if value in selected %}checked{% endif %}> {{ text }}</label>
+      {% endfor %}
+      <button type="submit">Generate Password</button>
+    </form>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if password %}
+    <section class="result">
+      <output id="password">{{ password }}</output>
+      <p class="strength {{ strength|lower }}">Strength: {{ strength }} (about {{ bits }} bits)</p>
+      <button type="button" id="copy">Copy Password</button>
+    </section>
+    <script>
+      document.getElementById('copy').onclick = async function () {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('password').textContent);
+          this.textContent = 'Copied!';
+        } catch (e) { this.textContent = 'Copy failed'; }
+      };
+    </script>
+    {% endif %}
+  </main>
+</body>
+</html>

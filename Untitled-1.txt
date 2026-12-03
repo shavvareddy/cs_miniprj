@@ -1,0 +1,8 @@
+password_generator/
+├── app.py
+├── generator.py
+├── test_app.py
+├── templates/
+│   └── index.html
+└── static/
+    └── style.css
